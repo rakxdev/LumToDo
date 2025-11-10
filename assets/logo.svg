@@ -1,0 +1,96 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Modern gradient background circle -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff00ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#00ffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff00ff;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="noteGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fef3c7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fde68a;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow effect -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Outer glow circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#bgGradient)" opacity="0.2" filter="url(#glow)"/>
+  
+  <!-- Main circle background -->
+  <circle cx="100" cy="100" r="85" fill="#1a1a2e"/>
+  
+  <!-- Sticky note shape (tilted) -->
+  <g transform="translate(100, 100) rotate(-5)">
+    <!-- Note shadow -->
+    <rect x="-35" y="-40" width="70" height="80" rx="3" fill="#000000" opacity="0.15" transform="translate(2, 3)"/>
+    
+    <!-- Main note -->
+    <rect x="-35" y="-40" width="70" height="80" rx="3" fill="url(#noteGradient)"/>
+    
+    <!-- Note lines -->
+    <line x1="-28" y1="-25" x2="28" y2="-25" stroke="#d4a574" stroke-width="1.5" opacity="0.3"/>
+    <line x1="-28" y1="-10" x2="28" y2="-10" stroke="#d4a574" stroke-width="1.5" opacity="0.3"/>
+    <line x1="-28" y1="5" x2="28" y2="5" stroke="#d4a574" stroke-width="1.5" opacity="0.3"/>
+    <line x1="-28" y1="20" x2="28" y2="20" stroke="#d4a574" stroke-width="1.5" opacity="0.3"/>
+    
+    <!-- Checkmarks on note (tasks) -->
+    <!-- Check 1 - completed (green) -->
+    <g transform="translate(-25, -25)">
+      <circle cx="0" cy="0" r="4" fill="#10b981" opacity="0.2"/>
+      <path d="M -2 0 L -0.5 2 L 2.5 -2" stroke="#10b981" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </g>
+    
+    <!-- Check 2 - completed (green) -->
+    <g transform="translate(-25, -10)">
+      <circle cx="0" cy="0" r="4" fill="#10b981" opacity="0.2"/>
+      <path d="M -2 0 L -0.5 2 L 2.5 -2" stroke="#10b981" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </g>
+    
+    <!-- Check 3 - pending (gray) -->
+    <g transform="translate(-25, 5)">
+      <circle cx="0" cy="0" r="4" stroke="#9ca3af" stroke-width="1.5" fill="none"/>
+    </g>
+    
+    <!-- Check 4 - pending (gray) -->
+    <g transform="translate(-25, 20)">
+      <circle cx="0" cy="0" r="4" stroke="#9ca3af" stroke-width="1.5" fill="none"/>
+    </g>
+  </g>
+  
+  <!-- Sparkle effects (Gen-Z vibe) -->
+  <g opacity="0.8">
+    <!-- Top right sparkle -->
+    <g transform="translate(150, 50)">
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="#00ffff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#00ffff" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Bottom left sparkle -->
+    <g transform="translate(50, 150)">
+      <line x1="0" y1="-5" x2="0" y2="5" stroke="#ff00ff" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="-5" y1="0" x2="5" y2="0" stroke="#ff00ff" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Small sparkle -->
+    <g transform="translate(140, 140)">
+      <line x1="0" y1="-3" x2="0" y2="3" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="-3" y1="0" x2="3" y2="0" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  
+  <!-- Coin icon (gamification hint) -->
+  <g transform="translate(130, 75) scale(0.6)">
+    <circle cx="0" cy="0" r="8" fill="#ffd700" opacity="0.3"/>
+    <circle cx="0" cy="0" r="6" fill="#ffd700"/>
+    <text x="0" y="3" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#1a1a2e" text-anchor="middle">C</text>
+  </g>
+</svg>
