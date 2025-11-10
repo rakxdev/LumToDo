@@ -1,0 +1,216 @@
+/**
+ * LumToDo - CSS Custom Properties
+ * All theme variables and design tokens
+ */
+
+:root {
+  /* === COLOR SYSTEM === */
+  
+  /* Background Colors */
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-tertiary: #0f3460;
+  
+  /* Text Colors */
+  --text-primary: #eaeaea;
+  --text-secondary: #a0a0a0;
+  --text-tertiary: #6b7280;
+  
+  /* Accent Colors (Cyberpunk theme) */
+  --accent-primary: #ff00ff;
+  --accent-secondary: #00ffff;
+  --accent-tertiary: #ff00ff;
+  
+  /* UI Colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
+  
+  /* Glass morphism */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+  
+  /* Sticky Note Colors */
+  --note-yellow: #fef3c7;
+  --note-red: #fecaca;
+  --note-green: #bbf7d0;
+  --note-blue: #bfdbfe;
+  --note-purple: #e9d5ff;
+  --note-pink: #fbcfe8;
+  
+  /* === SPACING SYSTEM === */
+  
+  --space-xs: 0.25rem;    /* 4px */
+  --space-sm: 0.5rem;     /* 8px */
+  --space-md: 1rem;       /* 16px */
+  --space-lg: 1.5rem;     /* 24px */
+  --space-xl: 2rem;       /* 32px */
+  --space-2xl: 3rem;      /* 48px */
+  --space-3xl: 4rem;      /* 64px */
+  
+  /* === TYPOGRAPHY === */
+  
+  /* Font Families */
+  --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+                  'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', 
+               Consolas, monospace;
+  
+  /* Font Sizes */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+  
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+  
+  /* === BORDERS & RADIUS === */
+  
+  --border-width: 1px;
+  --border-color: var(--glass-border);
+  
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-xl: 1rem;      /* 16px */
+  --radius-full: 9999px;  /* Circular */
+  
+  /* === SHADOWS === */
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(255, 0, 255, 0.3);
+  --shadow-glow-cyan: 0 0 20px rgba(0, 255, 255, 0.3);
+  
+  /* === Z-INDEX SCALE === */
+  
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+  
+  /* === TRANSITIONS & ANIMATIONS === */
+  
+  /* Durations */
+  --duration-fast: 0.15s;
+  --duration-base: 0.3s;
+  --duration-slow: 0.5s;
+  
+  /* Easing Functions */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* === LAYOUT === */
+  
+  /* Container Widths */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  
+  /* Header Height */
+  --header-height: 4rem;  /* 64px */
+  
+  /* === COMPONENT SPECIFIC === */
+  
+  /* Sticky Note */
+  --note-width: 280px;
+  --note-min-height: 120px;
+  --note-padding: var(--space-md);
+  
+  /* Group */
+  --group-width: 320px;
+  --group-gap: var(--space-lg);
+  
+  /* Modal */
+  --modal-max-width: 600px;
+  --modal-backdrop: rgba(0, 0, 0, 0.7);
+  
+  /* Button */
+  --button-height: 2.5rem;  /* 40px */
+  --button-padding: 0 var(--space-lg);
+  
+  /* Input */
+  --input-height: 2.5rem;  /* 40px */
+  --input-padding: 0 var(--space-md);
+  
+  /* === BREAKPOINTS (for media queries) === */
+  /* Use these in @media queries: @media (min-width: 768px) */
+  
+  /* 
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  */
+}
+
+/* === DARK MODE (Default) === */
+/* Already defined in :root above */
+
+/* === LIGHT MODE === */
+/* Optional: Add light mode support later */
+/*
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f3f4f6;
+    --bg-tertiary: #e5e7eb;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+  }
+}
+*/
+
+/* === THEME OVERRIDES === */
+/* Individual themes will override these variables */
+/* Applied via JavaScript when user selects a theme */
+
+[data-theme="student"] {
+  --accent-primary: #3b82f6;
+  --accent-secondary: #60a5fa;
+}
+
+[data-theme="hustler"] {
+  --accent-primary: #f59e0b;
+  --accent-secondary: #fbbf24;
+}
+
+[data-theme="wellness"] {
+  --accent-primary: #10b981;
+  --accent-secondary: #34d399;
+}
+
+[data-theme="creative"] {
+  --accent-primary: #ec4899;
+  --accent-secondary: #f472b6;
+}
+
+[data-theme="fitness"] {
+  --accent-primary: #ef4444;
+  --accent-secondary: #f87171;
+}
