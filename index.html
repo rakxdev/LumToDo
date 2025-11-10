@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="LumToDo - A modern, gamified todo list application for Gen-Z. Organize tasks with drag & drop sticky notes, earn coins, and customize with premium themes.">
+    <meta name="keywords" content="todo, task manager, productivity, sticky notes, gamification, Gen-Z">
+    <meta name="author" content="LumToDo">
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LumToDo - Modern Todo List for Gen-Z">
+    <meta property="og:description" content="Organize your life with drag & drop sticky notes, gesture controls, and gamification.">
+    <meta property="og:image" content="./assets/logo.svg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <link rel="alternate icon" href="./assets/favicon.svg">
+    
+    <!-- Title -->
+    <title>LumToDo - Modern Todo List</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/themes.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/components/auth.css">
+    <link rel="stylesheet" href="./css/components/sticky-note.css">
+    <link rel="stylesheet" href="./css/components/group.css">
+    <link rel="stylesheet" href="./css/components/modal.css">
+    <link rel="stylesheet" href="./css/components/store.css">
+    
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <img src="./assets/logo.svg" alt="LumToDo Logo" class="loading-logo">
+            <div class="spinner"></div>
+            <p>Loading your tasks...</p>
+        </div>
+    </div>
+    
+    <!-- Authentication Screen -->
+    <div id="auth-screen" class="auth-screen hidden">
+        <div class="auth-container">
+            <!-- Logo -->
+            <div class="auth-header">
+                <img src="./assets/logo.svg" alt="LumToDo" class="auth-logo">
+                <h1>LumToDo</h1>
+                <p class="tagline">Organize. Complete. Earn. Shine.</p>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Log In</button>
+                <p class="auth-switch">
+                    Don't have an account? 
+                    <a href="#" id="show-signup">Sign Up</a>
+                </p>
+            </form>
+            
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form hidden">
+                <h2>Get Started</h2>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password" placeholder="••••••••" minlength="6" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-persona">Choose Your Vibe</label>
+                    <select id="signup-persona" name="persona" required>
+                        <option value="">Select...</option>
+                        <option value="student">📚 Student - Classes & Assignments</option>
+                        <option value="hustler">💼 Side Hustler - Projects & Clients</option>
+                        <option value="wellness">🧘 Wellness - Self-Care & Goals</option>
+                        <option value="creative">🎨 Creative - Ideas & Inspiration</option>
+                        <option value="fitness">💪 Fitness - Workouts & Nutrition</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+                <p class="auth-switch">
+                    Already have an account? 
+                    <a href="#" id="show-login">Log In</a>
+                </p>
+            </form>
+            
+            <!-- Error Message -->
+            <div id="auth-error" class="auth-error hidden"></div>
+        </div>
+    </div>
+    
+    <!-- Main Application -->
+    <div id="app" class="app-container hidden">
+        
+        <!-- Header / Top Bar -->
+        <header class="app-header">
+            <div class="header-left">
+                <img src="./assets/logo.svg" alt="LumToDo" class="header-logo">
+                <h1 class="header-title">LumToDo</h1>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-bar">
+                    <input type="text" id="search-tasks" placeholder="Search tasks..." aria-label="Search tasks">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <!-- Coin Balance -->
+                <div class="coin-display" title="Your coins">
+                    <span class="coin-icon">🪙</span>
+                    <span id="coin-count">0</span>
+                </div>
+                
+                <!-- Theme Selector -->
+                <button id="theme-btn" class="icon-btn" title="Change theme" aria-label="Change theme">
+                    🎨
+                </button>
+                
+                <!-- Settings -->
+                <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Settings">
+                    ⚙️
+                </button>
+                
+                <!-- User Menu -->
+                <div class="user-menu">
+                    <button id="user-menu-btn" class="user-avatar" aria-label="User menu">
+                        <span id="user-initial">U</span>
+                    </button>
+                    <div id="user-dropdown" class="dropdown-menu hidden">
+                        <div class="dropdown-header">
+                            <p id="user-email">user@example.com</p>
+                            <p class="user-persona" id="user-persona">Student</p>
+                        </div>
+                        <button id="logout-btn" class="dropdown-item">Log Out</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content Area -->
+        <main class="app-main">
+            
+            <!-- Groups Container (Horizontal scroll) -->
+            <div id="groups-container" class="groups-container">
+                
+                <!-- Group Template (will be populated by JS) -->
+                <!-- 
+                <div class="group" data-group-id="...">
+                    <div class="group-header">
+                        <div class="group-info">
+                            <span class="group-icon">📚</span>
+                            <h3 class="group-name">Classes</h3>
+                            <span class="group-count">3</span>
+                        </div>
+                        <div class="group-actions">
+                            <button class="group-action-btn" title="Add task">+</button>
+                            <button class="group-action-btn" title="Collapse">▼</button>
+                        </div>
+                    </div>
+                    <div class="group-body">
+                        <div class="tasks-list">
+                            <!-- Tasks will be inserted here -->
+                        </div>
+                        <button class="add-task-btn">+ Add Task</button>
+                    </div>
+                </div>
+                -->
+                
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-content">
+                    <img src="./assets/logo.svg" alt="No tasks" class="empty-image">
+                    <h2>No Tasks Yet!</h2>
+                    <p>Create your first task to get started</p>
+                    <button id="create-first-task" class="btn btn-primary">+ Create Task</button>
+                </div>
+            </div>
+            
+        </main>
+        
+    </div>
+    
+    <!-- Theme Store Modal -->
+    <div id="theme-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content store-modal">
+            <div class="modal-header">
+                <h2>Theme Store</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="store-balance">
+                    <span>Your Balance:</span>
+                    <span class="coin-amount">
+                        <span class="coin-icon">🪙</span>
+                        <span id="store-coins">0</span>
+                    </span>
+                </div>
+                
+                <div id="themes-grid" class="themes-grid">
+                    <!-- Themes will be populated by JS -->
+                    <!--
+                    <div class="theme-card" data-theme-id="...">
+                        <div class="theme-preview" style="background: ..."></div>
+                        <div class="theme-info">
+                            <h4 class="theme-name">Dark Cyberpunk</h4>
+                            <p class="theme-description">Default dark theme with neon accents</p>
+                            <div class="theme-price">
+                                <span class="badge badge-free">Free</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-small">Apply</button>
+                    </div>
+                    -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <h3>Display</h3>
+                    <label class="setting-item">
+                        <span>Show completed tasks</span>
+                        <input type="checkbox" id="show-completed" checked>
+                    </label>
+                    <label class="setting-item">
+                        <span>Enable animations</span>
+                        <input type="checkbox" id="enable-animations" checked>
+                    </label>
+                    <label class="setting-item">
+                        <span>Enable sound effects</span>
+                        <input type="checkbox" id="enable-sounds">
+                    </label>
+                </div>
+                
+                <div class="settings-group">
+                    <h3>Task Settings</h3>
+                    <label class="setting-item">
+                        <span>Coins per task</span>
+                        <input type="number" id="coins-per-task" min="1" max="100" value="10">
+                    </label>
+                    <label class="setting-item">
+                        <span>Default task color</span>
+                        <input type="color" id="default-task-color" value="#fef3c7">
+                    </label>
+                </div>
+                
+                <div class="settings-group">
+                    <h3>Account</h3>
+                    <button id="change-persona-btn" class="btn btn-secondary">Change Persona</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Task Edit Modal -->
+    <div id="task-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="task-modal-title">Edit Task</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="task-title">Task</label>
+                        <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">Description (optional)</label>
+                        <textarea id="task-description" rows="3" placeholder="Add more details..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-due-date">Due Date</label>
+                            <input type="datetime-local" id="task-due-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority">
+                                <option value="">None</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-color">Color</label>
+                        <div class="color-picker">
+                            <input type="radio" name="task-color" value="#fef3c7" id="color-yellow" checked>
+                            <label for="color-yellow" class="color-option" style="background: #fef3c7"></label>
+                            
+                            <input type="radio" name="task-color" value="#fecaca" id="color-red">
+                            <label for="color-red" class="color-option" style="background: #fecaca"></label>
+                            
+                            <input type="radio" name="task-color" value="#bbf7d0" id="color-green">
+                            <label for="color-green" class="color-option" style="background: #bbf7d0"></label>
+                            
+                            <input type="radio" name="task-color" value="#bfdbfe" id="color-blue">
+                            <label for="color-blue" class="color-option" style="background: #bfdbfe"></label>
+                            
+                            <input type="radio" name="task-color" value="#e9d5ff" id="color-purple">
+                            <label for="color-purple" class="color-option" style="background: #e9d5ff"></label>
+                            
+                            <input type="radio" name="task-color" value="#fbcfe8" id="color-pink">
+                            <label for="color-pink" class="color-option" style="background: #fbcfe8"></label>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-task">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <!-- JavaScript Modules -->
+    <script src="./js/config.js"></script>
+    <script type="module" src="./js/app.js"></script>
+    
+</body>
+</html>
