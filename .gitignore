@@ -1,0 +1,60 @@
+# Project Documentation & Planning (keep in repo but ignore from builds)
+# .bmad-core/
+# docs/
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Node modules (if using any build tools later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+dist/
+build/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Supabase (keep config.js but ignore sensitive data)
+# Note: config.js should be in repo with placeholder values
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.zip
+*.tar.gz
+*.rar
